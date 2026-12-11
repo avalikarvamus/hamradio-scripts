@@ -45,21 +45,13 @@ def extract_number(s: str) -> int:
     return int(m.group()) if m else 0
 
 
-def make_my_locator(grid: str) -> str:
+def extract_date(s: str) -> str:
     """
-    Produce the “my locator” field.
-
-    The example expects the original grid string with its last *letter*
-    replaced by ‘j’.  If the string ends with a non‑letter we simply append
-    ‘j’.
+    Find the first integer inside *s* (regular expression).  If none is found,
+    return 0.
     """
-    if not grid:
-        return "j"
-    # replace the final alphabetic character, otherwise just add 'j'
-    if grid[-1].isalpha():
-        return grid[:-1] + 'j'
-    else:
-        return grid + 'j'
+    year = date_str[-2:]
+    return year
 
 
 def transform_line(line: str, date_str: str) -> str:
@@ -84,16 +76,13 @@ def transform_line(line: str, date_str: str) -> str:
     #    add 30 (as seen in the example)
     num = extract_number(grid_locator) + 30
 
-    # 4. my locator
-    my_loc = make_my_locator(grid_locator)
-
     # Build the output line exactly as required:
     # date;timestamp;callsign;mode;raport given;;raport taken;;;my locator;0;;N;N;
     out = (
-        f"{date_str};{timestamp};"
+        f"{date_str[-2:]}{date_str[-6:-4]}{date_str[:-6]};{timestamp};"
         f"{callsign_up};{mode};{num};;"
         f"{num};;;"
-        f"{my_loc};0;;N;N;"
+        f"{grid_locator};0;;N;N;"
     )
     return out
 

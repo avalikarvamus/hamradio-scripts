@@ -118,7 +118,7 @@ def format_edi_qso(qso):
     mode = qso.get('mode', 'SSB').upper() or 'SSB'
     
     # Format EDI line - adjust based on your specific EDI format requirements
-    edi_line = f"{date_edi};{time_edi};{call};{band_num};{rst_sent};;{rst_rcvd};;;{grid};{stx};;{mode};{srx}"
+    edi_line = f"{date_edi};{time_edi};{call};{band_num};{rst_sent};;{rst_rcvd};;;{grid};0;;N;N;"
     
     return edi_line
 
